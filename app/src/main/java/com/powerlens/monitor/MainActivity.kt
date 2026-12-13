@@ -358,7 +358,7 @@ class PowerViewModel(app: Application) : AndroidViewModel(app) {
         } else if (!b.isCharging && b.powerWatts >= 3.2f) {
             score -= 10; list.add(DrainIssue("放电功率中等偏高 (${"%.2f".format(b.powerWatts)} W)", "放电电流 ${abs(b.currentMa).toInt()} mA，静置时偏高说明存在后台唤醒。", "将非核心应用设为后台受限。", 1, Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS, null, "电池优化"))
         }
-        if (b.temperatureC >= 41f || ch.thermalLv >= 3) {
+        if (b.tempC >= 41f || ch.thermalLv >= 3) {
             score -= 20; list.add(DrainIssue("机身高温 (${"%.1f".format(b.tempC)}°C) 触发热降频", "高温会大幅增加芯片静态漏电并加速电池衰减。", "避免边充边玩，摘下厚重保护壳暂停高负载任务。", 2, Settings.ACTION_DISPLAY_SETTINGS, null, "显示设置"))
         }
         val hp = c.healthPct
