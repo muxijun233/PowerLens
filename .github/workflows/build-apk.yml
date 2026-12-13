@@ -5,6 +5,9 @@ on:
     branches: [ main, master ]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -103,8 +106,10 @@ jobs:
       - name: Build Debug APK
         run: gradle assembleDebug --no-daemon
 
-      - uses: actions/upload-artifact@v4
-        with:
-          name: PowerLens-debug-apk
-          path: app/build/outputs/apk/debug/app-debug.apk
-          retention-days: 30
+      - name: Publish APK to GitHub Releases
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cp app/build/outputs/apk/debug/app-debug.apk PowerLens-v1.0.0.apk
+          gh release delete v1.0.0 --yes 2>/dev/null || true
+          gh release create v1.0.0 PowerLens-v1.0.0.apk --title "PowerLens v1.0.0" --notes "PowerLens 功耗透视 Android 安装包（直接点击下载安装，无需解压）"
